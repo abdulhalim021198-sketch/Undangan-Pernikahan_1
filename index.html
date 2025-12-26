@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Abdul & Hendriani</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        body { box-sizing: border-box; scroll-behavior: smooth; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        
+        /* Glassmorphism Effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Ornament Pattern */
+        .ornament-bg {
+            background-color: #f5f0e8;
+            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+        }
+
+        /* Floating Animation untuk Musik */
+        @keyframes float {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .music-rotate { animation: float 5s linear infinite; }
+        
+        #main-content { display: none; }
+    </style>
+</head>
+
+<body class="h-full font-poppins ornament-bg text-slate-800">
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicControl" onclick="toggleMusic()" class="fixed bottom-5 left-5 z-[60] bg-yellow-700/80 text-white p-3 rounded-full shadow-lg hidden">
+        <span id="musicIcon" class="block">🎵</span>
+    </button>
+
+    <div id="cover-section" class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-cover bg-center" 
+         style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80');">
+        <div class="text-center text-white" data-aos="zoom-in">
+            <p class="tracking-[0.3em] text-sm mb-4">THE WEDDING OF</p>
+            <h1 class="font-playfair text-5xl md:text-7xl font-bold mb-4">Abdul & Hendriani</h1>
+            <div class="mb-8 italic opacity-90 text-sm md:text-base">
+                "Menuju Hari Bahagia"
+            </div>
+            <button onclick="bukaUndangan()" class="px-10 py-3 bg-[#d4af37] hover:bg-[#b8962d] text-white rounded-full transition-all transform hover:scale-110 shadow-xl font-semibold">
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        
+        <section class="py-20 px-4 text-center">
+            <div class="max-w-4xl mx-auto" data-aos="fade-up">
+                <span class="text-3xl">🕊️</span>
+                <h2 class="font-playfair text-2xl md:text-3xl my-6 text-yellow-700 italic">Assalamu'alaikum Wr. Wb.</h2>
+                <p class="max-w-2xl mx-auto text-sm md:text-base leading-relaxed mb-12">
+                    Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right">
+                        <div class="w-40 h-40 mx-auto rounded-full border-4 border-[#d4af37] p-1 mb-4">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Abdul" class="rounded-full bg-slate-200" alt="Pria">
+                        </div>
+                        <h3 class="font-playfair text-2xl font-bold text-yellow-800">Abdul Halim, S.Hut</h3>
+                        <p class="text-sm text-gray-600">Putra dari Bapak Muhammad Said (Alm) & Ibu Kiya (Almh)</p>
+                    </div>
+                    
+                    <div data-aos="fade-left">
+                        <div class="w-40 h-40 mx-auto rounded-full border-4 border-[#d4af37] p-1 mb-4">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Hendri" class="rounded-full bg-slate-200" alt="Wanita">
+                        </div>
+                        <h3 class="font-playfair text-2xl font-bold text-yellow-800">Hendriani, S.Pd</h3>
+                        <p class="text-sm text-gray-600">Putri dari Bapak Istani & Ibu Misnah</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-[#d4af37] text-white shadow-inner">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="font-playfair text-3xl mb-8">Menghitung Hari</h2>
+                <div class="grid grid-cols-4 gap-4 max-w-md mx-auto">
+                    <div class="bg-white/20 rounded-lg p-4 backdrop-blur-sm">
+                        <span id="days" class="block text-2xl font-bold">00</span>
+                        <span class="text-xs uppercase">Hari</span>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4 backdrop-blur-sm">
+                        <span id="hours" class="block text-2xl font-bold">00</span>
+                        <span class="text-xs uppercase">Jam</span>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4 backdrop-blur-sm">
+                        <span id="minutes" class="block text-2xl font-bold">00</span>
+                        <span class="text-xs uppercase">Menit</span>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4 backdrop-blur-sm">
+                        <span id="seconds" class="block text-2xl font-bold">00</span>
+                        <span class="text-xs uppercase">Detik</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+                <div class="glass-effect p-8 rounded-2xl text-center shadow-lg border-b-4 border-yellow-600" data-aos="flip-left">
+                    <span class="text-4xl block mb-4">💍</span>
+                    <h3 class="font-playfair text-2xl font-bold text-yellow-800 mb-2">Akad Nikah</h3>
+                    <p class="font-semibold">Jumat, 6 Februari 2026</p>
+                    <p class="mb-4">09:00 WITA - Selesai</p>
+                    <hr class="my-4 border-yellow-200">
+                    <p class="text-sm italic">Kantor KUA Babulu Darat</p>
+                </div>
+
+                <div class="glass-effect p-8 rounded-2xl text-center shadow-lg border-b-4 border-yellow-600" data-aos="flip-right">
+                    <span class="text-4xl block mb-4">🥂</span>
+                    <h3 class="font-playfair text-2xl font-bold text-yellow-800 mb-2">Resepsi</h3>
+                    <p class="font-semibold">Sabtu, 7 Februari 2026</p>
+                    <p class="mb-4">10:00 WITA - Selesai</p>
+                    <hr class="my-4 border-yellow-200">
+                    <p class="text-sm italic">MTs Al-Amin, Desa Babulu Darat <br>RT 10, Kec. Babulu, Kab. PPU</p>
+                    <button onclick="window.open('https://maps.google.com')" class="mt-6 px-6 py-2 bg-yellow-700 text-white rounded-full text-sm">Buka Maps</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-white/50">
+            <h2 class="text-center font-playfair text-4xl mb-12 text-yellow-800">Momen Bahagia</h2>
+            <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-2">
+                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=60" data-aos="zoom-in" class="aspect-square object-cover rounded shadow">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=60" data-aos="zoom-in" class="aspect-square object-cover rounded shadow">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=500&q=60" data-aos="zoom-in" class="aspect-square object-cover rounded shadow">
+            </div>
+        </section>
+
+        <footer class="py-20 bg-yellow-900 text-white text-center">
+            <div class="max-w-2xl mx-auto px-4">
+                <h2 class="font-playfair text-3xl mb-4">Terima Kasih</h2>
+                <p class="text-sm opacity-80 leading-relaxed mb-8">Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+                <p class="font-playfair text-xl">Abdul & Hendriani</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inisialisasi AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // Fungsi Buka Undangan
+        function bukaUndangan() {
+            document.getElementById('cover-section').classList.add('opacity-0');
+            setTimeout(() => {
+                document.getElementById('cover-section').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('musicControl').classList.remove('hidden');
+                AOS.refresh(); // Refresh AOS setelah konten muncul
+                playMusic();
+            }, 500);
+        }
+
+        // Musik Kontrol
+        const audio = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function playMusic() {
+            audio.play();
+            isPlaying = true;
+            musicIcon.classList.add('music-rotate');
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                musicIcon.classList.remove('music-rotate');
+            } else {
+                audio.play();
+                musicIcon.classList.add('music-rotate');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Countdown Timer
+        const targetDate = new Date('February 6, 2026 09:00:00').getTime();
+        
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
